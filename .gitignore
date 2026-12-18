@@ -10,3 +10,5 @@ Thumbs.db
 coverage
 test-results
 playwright-report
+.neon-main.url
+*.url.secret

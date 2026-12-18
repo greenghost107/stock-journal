@@ -36,3 +36,30 @@ npm run dev     # http://localhost:8787
 | `test:api`, `test:e2e`      | Placeholders until P0.4                                   |
 | `db:generate`, `db:migrate` | Placeholders until P0.3                                   |
 | `deploy`                    | Build, then `wrangler deploy` with the git sha as version |
+
+## Cloudflare resources (P0.2)
+
+Worker `stock-journal` is served at `https://stock-journal.kabalikm.workers.dev` (free plan, no custom domain).
+
+```sh
+npx wrangler login
+npx wrangler r2 bucket create stock-journal-photos          # private; leave r2.dev URL disabled
+npx wrangler hyperdrive create stock-journal --connection-string="<Neon main, direct host>"
+# put the returned id into [[hyperdrive]] id in wrangler.toml (not a secret)
+```
+
+Neon: branches `main` (prod) and `dev`. Use the **direct** host (no `-pooler`); Hyperdrive pools for you.
+
+### Secrets
+
+Set with `npx wrangler secret put <NAME>`. Never commit them. For local dev put them in `.dev.vars` (see `.dev.vars.example`).
+
+| Secret                 | Purpose                                           |
+| ---------------------- | ------------------------------------------------- |
+| `GOOGLE_CLIENT_ID`     | Google OAuth client id (P1.1)                     |
+| `GOOGLE_CLIENT_SECRET` | Google OAuth client secret (P1.1)                 |
+| `ALLOWED_EMAILS`       | Comma-separated Google emails allowed to log in   |
+| `SESSION_PEPPER`       | Random 32 bytes (base64) mixed into token hashing |
+
+Non-secret vars live in `wrangler.toml` `[vars]`: `APP_ENV`, `UNLOCK_IDLE_MINUTES=15`, `SESSION_DAYS=90`.
+Bindings: `PHOTOS` (R2) and `HYPERDRIVE`. All are typed in `src/server/env.ts`.

@@ -1,8 +1,9 @@
 import { Hono } from 'hono';
+import type { Env } from './env';
 
 declare const __APP_VERSION__: string | undefined;
 
-export const app = new Hono().basePath('/api/v1');
+export const app = new Hono<{ Bindings: Env }>().basePath('/api/v1');
 
 app.get('/health', (c) =>
   c.json({
