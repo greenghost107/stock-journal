@@ -1,0 +1,2 @@
+# Copy to .dev.vars (never commit)
+DATABASE_URL=postgres://dev:dev@localhost:5432/stock_journal
