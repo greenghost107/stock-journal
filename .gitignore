@@ -4,3 +4,9 @@ dist
 .dev.vars
 .env
 *.log
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+coverage
+test-results
+playwright-report
