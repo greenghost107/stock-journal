@@ -48,7 +48,7 @@ npx wrangler hyperdrive create stock-journal --connection-string="<Neon main, di
 # put the returned id into [[hyperdrive]] id in wrangler.toml (not a secret)
 ```
 
-Neon: branches `main` (prod) and `dev`. Use the **direct** host (no `-pooler`); Hyperdrive pools for you.
+Neon: project db `neondb` (role `neondb_owner`) is production, behind Hyperdrive config `stock-journal`. Local dev and tests use Docker Postgres (`stock_journal`, `stock_journal_test`; P0.3). Use the **direct** host (no `-pooler`, no `channel_binding`); Hyperdrive pools for you. A `dev` Neon branch is optional.
 
 ### Secrets
 

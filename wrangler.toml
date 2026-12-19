@@ -19,8 +19,8 @@ SESSION_DAYS = "90"
 binding = "PHOTOS"
 bucket_name = "stock-journal-photos"
 
-# `id` is filled in after `wrangler hyperdrive create` (not a secret).
+# Config "stock-journal" -> Neon main (db neondb). The id is not a secret.
 [[hyperdrive]]
 binding = "HYPERDRIVE"
-id = "00000000000000000000000000000000"
+id = "fc503e3ade044d2e8ddb8a858dcaaaa7"
 localConnectionString = "postgres://dev:dev@localhost:5432/stock_journal"
